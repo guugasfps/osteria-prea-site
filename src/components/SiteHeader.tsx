@@ -15,17 +15,17 @@ export function SiteHeader() {
             priority
           />
         </a>
-        <nav className="hidden items-center gap-7 text-sm text-cream/80 md:flex">
-          <a href="#sabores" className="transition hover:text-cream">
+        <nav className="hidden items-center gap-7 text-sm font-medium text-cream md:flex">
+          <a href="#sabores" className="transition hover:text-cream-soft">
             Sabores
           </a>
-          <a href="#cardapio" className="transition hover:text-cream">
+          <a href="#cardapio" className="transition hover:text-cream-soft">
             Cardápio
           </a>
-          <a href="#casa" className="transition hover:text-cream">
+          <a href="#casa" className="transition hover:text-cream-soft">
             A casa
           </a>
-          <a href="#visita" className="transition hover:text-cream">
+          <a href="#visita" className="transition hover:text-cream-soft">
             Visita
           </a>
           <WhatsAppButton label="WhatsApp" className="!px-4 !py-2.5 !text-xs" />

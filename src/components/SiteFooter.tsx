@@ -14,16 +14,16 @@ export function SiteFooter() {
             height={90}
             className="h-14 w-auto opacity-95"
           />
-          <p className="mt-3 text-sm text-cream/55">
+          <p className="mt-3 text-sm text-cream">
             {SITE.tagline} · {SITE.place}
           </p>
         </div>
-        <div className="flex flex-col gap-2 text-sm text-cream/60 sm:items-end">
+        <div className="flex flex-col gap-2 text-sm text-cream sm:items-end">
           <a
             href={whatsappUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-cream"
+            className="hover:text-cream-soft"
           >
             WhatsApp {WHATSAPP_DISPLAY}
           </a>
@@ -31,11 +31,11 @@ export function SiteFooter() {
             href={SITE.instagramUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-cream"
+            className="hover:text-cream-soft"
           >
             Instagram {SITE.instagramHandle}
           </a>
-          <a href="#cardapio" className="hover:text-cream">
+          <a href="#cardapio" className="hover:text-cream-soft">
             Cardápio no site
           </a>
         </div>

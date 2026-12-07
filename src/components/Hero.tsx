@@ -17,8 +17,8 @@ export function Hero() {
           className="object-cover object-[center_35%] animate-drift"
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-grove-deep/95 via-grove-deep/75 to-grove/35" />
-        <div className="absolute inset-0 bg-gradient-to-t from-grove-deep via-transparent to-grove-deep/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-grove-deep via-grove-deep/88 to-grove-deep/55" />
+        <div className="absolute inset-0 bg-gradient-to-t from-grove-deep via-grove-deep/40 to-grove-deep/55" />
         <div
           aria-hidden
           className="grain pointer-events-none absolute inset-0 opacity-[0.08] mix-blend-overlay"
@@ -36,7 +36,7 @@ export function Hero() {
             priority
           />
         </div>
-        <p className="animate-rise-delay mt-6 max-w-md text-base leading-relaxed text-cream/85 sm:text-lg">
+        <p className="animate-rise-delay mt-6 max-w-md text-base leading-relaxed text-cream sm:text-lg">
           Ristorante italiano no Preá — mesa, pizza de longa fermentação e
           armazém ao lado.
         </p>
@@ -44,12 +44,12 @@ export function Hero() {
           <WhatsAppButton pulse />
           <a
             href="#cardapio"
-            className="rounded-full border border-cream/35 px-5 py-3 text-sm font-medium text-cream/85 transition hover:border-cream hover:text-cream"
+            className="rounded-full border border-cream/60 bg-grove-deep/35 px-5 py-3 text-sm font-medium text-cream transition hover:border-cream hover:bg-grove-deep/55"
           >
             Ver cardápio
           </a>
         </div>
-        <p className="mt-8 text-[0.68rem] uppercase tracking-[0.28em] text-cream/45">
+        <p className="mt-8 text-[0.7rem] font-medium uppercase tracking-[0.28em] text-cream">
           {SITE.place}
         </p>
       </div>

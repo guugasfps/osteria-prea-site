@@ -30,31 +30,33 @@ export function About() {
               />
             </div>
           </div>
-          <div className="absolute -left-4 top-10 hidden w-36 animate-float rounded-full bg-cream/95 p-4 text-center shadow-lg sm:block">
+          <div className="absolute -left-4 top-10 hidden w-36 animate-float rounded-full bg-cream p-4 text-center shadow-lg sm:block">
             <p className="font-display text-2xl text-grove">{SITE.rating}</p>
-            <p className="mt-1 text-[0.65rem] uppercase tracking-[0.18em] text-mist">
+            <p className="mt-1 text-[0.65rem] font-semibold uppercase tracking-[0.18em] text-grove">
               Google · {SITE.reviewCount}
             </p>
           </div>
         </div>
 
         <div className="lg:pl-4">
-          <p className="text-xs uppercase tracking-[0.28em] text-mist">A casa</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.28em] text-cream">
+            A casa
+          </p>
           <h2 className="mt-3 font-script text-5xl leading-none text-cream sm:text-6xl">
             Restaurante &amp; armazém
           </h2>
-          <p className="mt-6 text-base leading-relaxed text-cream/75">
+          <p className="mt-6 text-base leading-relaxed text-cream">
             Na Praia do Preá, a Osteria junta mesa italiana, pizza de longa
             fermentação e um armazém para levar. Adega com mais de 200 rótulos,
             massas caseiras e o mar perto da porta.
           </p>
-          <p className="mt-4 text-base leading-relaxed text-cream/75">
+          <p className="mt-4 text-base leading-relaxed text-cream">
             Peça ou reserve pelo WhatsApp. O cardápio completo está nesta página
             — sem PDF no meio do caminho.
           </p>
-          <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-cream/15 pt-8 sm:max-w-md">
+          <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-cream/25 pt-8 sm:max-w-md">
             <div>
-              <dt className="text-xs uppercase tracking-[0.18em] text-mist">
+              <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-cream">
                 Nota Google
               </dt>
               <dd className="mt-2 font-display text-3xl text-cream">
@@ -62,7 +64,7 @@ export function About() {
               </dd>
             </div>
             <div>
-              <dt className="text-xs uppercase tracking-[0.18em] text-mist">
+              <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-cream">
                 Avaliações
               </dt>
               <dd className="mt-2 font-display text-3xl text-cream">

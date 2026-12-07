@@ -33,14 +33,14 @@ export function Signatures() {
       <div className="mx-auto max-w-6xl">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div className="max-w-xl">
-            <p className="font-display text-xs uppercase tracking-[0.28em] text-moss">
+            <p className="font-display text-xs font-semibold uppercase tracking-[0.28em] text-grove">
               Sabores
             </p>
             <h2 className="mt-3 font-script text-5xl leading-none text-grove sm:text-6xl">
               A mesa da Osteria
             </h2>
           </div>
-          <p className="max-w-sm text-sm leading-relaxed text-ink/65 md:text-right">
+          <p className="max-w-sm text-sm leading-relaxed text-ink md:text-right">
             Cozinha italiana com o mar perto — entradas, massas, pizzas e o
             armazém para levar.
           </p>
@@ -59,12 +59,12 @@ export function Signatures() {
                 className="object-cover transition duration-700 group-hover:scale-105"
                 sizes="(max-width: 768px) 100vw, 55vw"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-grove-deep/90 via-grove-deep/20 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-grove-deep via-grove-deep/55 to-grove-deep/10" />
               <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
                 <h3 className="font-script text-3xl text-cream sm:text-4xl">
                   {dish.title}
                 </h3>
-                <p className="mt-2 max-w-sm text-sm leading-relaxed text-cream/75">
+                <p className="mt-2 max-w-sm text-sm leading-relaxed text-cream">
                   {dish.text}
                 </p>
               </div>
