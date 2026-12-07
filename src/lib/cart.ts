@@ -29,11 +29,6 @@ export function parsePriceOptions(price?: string): PriceOption[] {
     return [{ label: prefix, value: values[0] }];
   }
 
-  // Dois valores: meia/inteira (massas) ou M/G (pizzas)
-  if (/fatias|M\s*·|pizza/i.test(normalized) || values[1] / values[0] < 2.2) {
-    // Heurística: se a razão for tipicamente M/G ou meia/inteira
-  }
-
   return [
     { label: "opção 1", value: values[0] },
     { label: "opção 2", value: values[1] },
