@@ -3,17 +3,17 @@
 @tailwind utilities;
 
 :root {
-  /* Marca Osteria Preá: verde floresta + creme da logo oficial */
-  --grove: #0a2f16;
-  --grove-deep: #071f0e;
-  --leaf: #1a4a28;
-  --moss: #2f6b3d;
-  --cream: #f3ede0;
-  --cream-soft: #e8e0d0;
-  --ink: #0d1a10;
-  --mist: #a8b9a8;
-  --background: #0a2f16;
-  --foreground: #f3ede0;
+  --grove: #0c2a16;
+  --grove-deep: #081c0f;
+  --leaf: #1f4a2c;
+  --moss: #3d6b45;
+  --cream: #f4efe4;
+  --cream-soft: #ebe3d4;
+  --linen: #faf7f0;
+  --ink: #122016;
+  --mist: #8fa393;
+  --background: #f4efe4;
+  --foreground: #122016;
 }
 
 html {
@@ -23,12 +23,12 @@ html {
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: var(--font-body), system-ui, sans-serif;
+  font-family: var(--font-body), Georgia, serif;
 }
 
 ::selection {
-  background: rgba(243, 237, 224, 0.28);
-  color: #fff;
+  background: rgba(12, 42, 22, 0.18);
+  color: #081c0f;
 }
 
 @layer utilities {
@@ -37,6 +37,14 @@ body {
   }
 
   .grain {
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+  }
+
+  .mask-soft {
+    border-radius: 40% 60% 55% 45% / 45% 40% 60% 55%;
+  }
+
+  .mask-leaf {
+    border-radius: 28% 72% 48% 52% / 58% 32% 68% 42%;
   }
 }

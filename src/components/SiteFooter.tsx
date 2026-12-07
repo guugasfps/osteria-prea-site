@@ -10,9 +10,9 @@ export function SiteFooter() {
           <Image
             src="/brand/logo.png"
             alt="Osteria Preá"
-            width={200}
-            height={80}
-            className="h-12 w-auto opacity-95"
+            width={220}
+            height={90}
+            className="h-14 w-auto opacity-95"
           />
           <p className="mt-3 text-sm text-cream/55">
             {SITE.tagline} · {SITE.place}
@@ -35,13 +35,8 @@ export function SiteFooter() {
           >
             Instagram {SITE.instagramHandle}
           </a>
-          <a
-            href={SITE.menuPdfPath}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-cream"
-          >
-            Cardápio PDF
+          <a href="#cardapio" className="hover:text-cream">
+            Cardápio no site
           </a>
         </div>
       </div>

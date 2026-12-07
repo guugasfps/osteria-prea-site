@@ -9,13 +9,16 @@ export function SiteHeader() {
           <Image
             src="/brand/logo.png"
             alt="Osteria Preá"
-            width={220}
-            height={90}
-            className="h-11 w-auto sm:h-12"
+            width={240}
+            height={100}
+            className="h-12 w-auto drop-shadow-sm sm:h-14"
             priority
           />
         </a>
-        <nav className="hidden items-center gap-8 text-sm text-cream/80 md:flex">
+        <nav className="hidden items-center gap-7 text-sm text-cream/80 md:flex">
+          <a href="#sabores" className="transition hover:text-cream">
+            Sabores
+          </a>
           <a href="#cardapio" className="transition hover:text-cream">
             Cardápio
           </a>
@@ -25,10 +28,7 @@ export function SiteHeader() {
           <a href="#visita" className="transition hover:text-cream">
             Visita
           </a>
-          <WhatsAppButton
-            label="WhatsApp"
-            className="!px-4 !py-2.5 !text-xs"
-          />
+          <WhatsAppButton label="WhatsApp" className="!px-4 !py-2.5 !text-xs" />
         </nav>
         <div className="md:hidden">
           <WhatsAppButton label="Pedir" className="!px-4 !py-2.5 !text-xs" />

@@ -1,91 +1,108 @@
-import { SITE } from "@/lib/site";
+"use client";
+
+import { useState } from "react";
+import { MENU_CATEGORIES } from "@/lib/menu";
 import { WhatsAppButton } from "./WhatsAppButton";
 
-const highlights = [
-  {
-    title: "Cozinha de osteria",
-    text: "Pratos feitos para a mesa — sabor de casa no ritmo do Preá.",
-  },
-  {
-    title: "Armazém",
-    text: "Produtos selecionados para levar: o que a casa serve, você encontra no balcão.",
-  },
-  {
-    title: "Pedidos e reservas",
-    text: "Cardápio em PDF e atendimento direto no WhatsApp.",
-  },
-];
-
 export function MenuSection() {
+  const [activeId, setActiveId] = useState(MENU_CATEGORIES[0].id);
+  const active =
+    MENU_CATEGORIES.find((c) => c.id === activeId) ?? MENU_CATEGORIES[0];
+
   return (
-    <section id="cardapio" className="bg-cream-field px-5 py-20 text-ink sm:px-8 sm:py-28">
+    <section id="cardapio" className="bg-linen px-5 py-20 sm:px-8 sm:py-28">
       <div className="mx-auto max-w-6xl">
-        <div className="max-w-xl">
+        <div className="max-w-2xl">
           <p className="font-display text-xs uppercase tracking-[0.28em] text-moss">
             Cardápio
           </p>
           <h2 className="mt-3 font-script text-5xl leading-none text-grove sm:text-6xl">
-            O que a casa serve
+            Escolha e peça
           </h2>
           <p className="mt-5 text-base leading-relaxed text-ink/70">
-            Abra o cardápio oficial em PDF ou chame no WhatsApp para pedir e
-            reservar.
+            Cardápio completo no site. Selecione a categoria, confira preços e
+            mande o pedido pelo WhatsApp.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
-          <ul className="grid gap-8 sm:grid-cols-3 lg:grid-cols-1 lg:gap-7">
-            {highlights.map((item) => (
-              <li key={item.title} className="border-t border-grove/15 pt-5">
-                <h3 className="font-display text-lg tracking-tight text-grove">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-ink/65">
-                  {item.text}
-                </p>
-              </li>
-            ))}
-          </ul>
-
-          <div className="relative overflow-hidden bg-grove px-7 py-9 text-cream sm:px-9 sm:py-11">
-            <div
-              aria-hidden
-              className="grain pointer-events-none absolute inset-0 opacity-[0.08] mix-blend-overlay"
-            />
-            <p className="relative text-xs uppercase tracking-[0.24em] text-cream/60">
-              PDF oficial
-            </p>
-            <h3 className="relative mt-3 font-script text-4xl leading-none sm:text-5xl">
-              Cardápio Osteria
-            </h3>
-            <p className="relative mt-4 max-w-sm text-sm leading-relaxed text-cream/75">
-              Mesmo arquivo publicado pela casa — abre no navegador ou baixa
-              para consultar offline.
-            </p>
-            <div className="relative mt-8 flex flex-wrap gap-3">
-              <a
-                href={SITE.menuPdfPath}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center rounded-sm bg-cream px-5 py-3 text-sm font-semibold text-grove-deep transition hover:bg-cream-soft"
+        <div className="mt-10 -mx-5 flex gap-2 overflow-x-auto px-5 pb-2 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
+          {MENU_CATEGORIES.map((cat) => {
+            const selected = cat.id === active.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setActiveId(cat.id)}
+                className={[
+                  "shrink-0 rounded-full px-4 py-2 text-sm transition",
+                  selected
+                    ? "bg-grove text-cream"
+                    : "bg-cream-soft text-ink/70 hover:bg-cream hover:text-grove",
+                ].join(" ")}
               >
-                Abrir cardápio PDF
-              </a>
+                {cat.label}
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,1fr)_17rem]">
+          <div>
+            <div className="mb-6 flex flex-wrap items-end justify-between gap-3 border-b border-grove/10 pb-4">
+              <h3 className="font-script text-4xl text-grove">{active.label}</h3>
+              {active.intro ? (
+                <p className="max-w-md text-sm text-ink/55">{active.intro}</p>
+              ) : null}
+            </div>
+
+            <ul className="divide-y divide-grove/10">
+              {active.items.map((item) => (
+                <li
+                  key={`${active.id}-${item.name}`}
+                  className="flex flex-col gap-2 py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-8"
+                >
+                  <div className="min-w-0">
+                    <p className="font-display text-base tracking-tight text-grove">
+                      {item.name}
+                    </p>
+                    {item.description ? (
+                      <p className="mt-1 text-sm leading-relaxed text-ink/60">
+                        {item.description}
+                      </p>
+                    ) : null}
+                  </div>
+                  {item.price ? (
+                    <p className="shrink-0 font-display text-sm text-moss sm:text-right">
+                      {item.price}
+                    </p>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <aside className="h-fit rounded-[2rem] bg-grove px-6 py-8 text-cream lg:sticky lg:top-8">
+            <p className="text-xs uppercase tracking-[0.24em] text-cream/55">
+              Pedido rápido
+            </p>
+            <h4 className="mt-3 font-script text-3xl leading-none">
+              WhatsApp da casa
+            </h4>
+            <p className="mt-4 text-sm leading-relaxed text-cream/70">
+              Diga o prato e a porção. A mensagem já sai preenchida pelo site.
+            </p>
+            <div className="mt-7">
               <WhatsAppButton
-                label="Pedir pelo WhatsApp"
-                className="!bg-leaf !text-cream hover:!bg-moss"
-                message="Olá! Vim pelo site da Osteria Preá e quero fazer um pedido pelo cardápio."
+                label="Pedir este cardápio"
+                pulse
+                message={`Olá! Vim pelo site da Osteria Preá e gostaria de pedir algo da categoria ${active.label}.`}
               />
             </div>
-            <a
-              href={SITE.menuPdfExternal}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="relative mt-5 inline-block text-xs text-cream/55 underline-offset-4 hover:text-cream hover:underline"
-            >
-              Fonte original do cardápio
-            </a>
-          </div>
+            <p className="mt-6 text-xs leading-relaxed text-cream/45">
+              Taxa de serviço 10% opcional. Informe alergias ou intolerâncias no
+              pedido.
+            </p>
+          </aside>
         </div>
       </div>
     </section>

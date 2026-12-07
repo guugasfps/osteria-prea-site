@@ -24,14 +24,14 @@ const body = Source_Serif_4({
 export const metadata: Metadata = {
   title: "Osteria Preá | Restaurante & Armazém · Preá, CE",
   description:
-    "Osteria Preá — restaurante e armazém na Praia do Preá. Cardápio em PDF, pedidos e reservas pelo WhatsApp.",
+    "Osteria Preá — ristorante italiano, pizza e armazém na Praia do Preá. Cardápio no site, pedidos e reservas pelo WhatsApp.",
   icons: {
     icon: "/brand/logo.png",
   },
   openGraph: {
     title: "Osteria Preá",
     description:
-      "Restaurante & Armazém na Praia do Preá (Cruz/CE). Peça ou reserve pelo WhatsApp.",
+      "Restaurante & Armazém na Praia do Preá (Cruz/CE). Cardápio no site e WhatsApp.",
     locale: "pt_BR",
     type: "website",
     images: [{ url: "/brand/logo.png" }],

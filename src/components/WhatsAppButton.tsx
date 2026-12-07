@@ -5,6 +5,7 @@ type Props = {
   className?: string;
   pulse?: boolean;
   message?: string;
+  tone?: "cream" | "grove";
 };
 
 export function WhatsAppButton({
@@ -12,14 +13,21 @@ export function WhatsAppButton({
   className = "",
   pulse = false,
   message,
+  tone = "cream",
 }: Props) {
+  const tones =
+    tone === "grove"
+      ? "bg-grove text-cream hover:bg-leaf"
+      : "bg-cream text-grove-deep hover:bg-cream-soft";
+
   return (
     <a
       href={whatsappUrl(message)}
       target="_blank"
       rel="noopener noreferrer"
       className={[
-        "inline-flex items-center justify-center gap-2 rounded-sm bg-cream px-6 py-3.5 text-sm font-semibold tracking-wide text-grove-deep transition hover:bg-cream-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cream",
+        "inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-semibold tracking-wide transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-moss",
+        tones,
         pulse ? "animate-soft-pulse" : "",
         className,
       ].join(" ")}
